@@ -60,63 +60,109 @@
 
                 <!-- Weather Content -->
                 <template data-rz-render="state.isReady">
-                <div class="weather-content" data-testid="weather-content">
-                    <div class="weather-layout">
-                        <!-- Current Weather -->
-                        <section class="current-section">
-                            <h2 class="section-title">Current Weather</h2>
-                            <div class="weather-card" data-testid="current-weather">
-                                <div class="current-weather">
-                                    <h3 class="current-weather__location" data-testid="current-location" data-rz-text="state.current.location"></h3>
-                                    <div class="current-weather__main">
-                                        <div class="current-weather__icon" data-testid="current-icon" data-rz-text="state.current.icon"></div>
-                                        <div class="current-weather__temp-group">
-                                            <div class="current-weather__temp" data-testid="current-temperature" data-rz-text="state.current.temperature"></div>
-                                            <div class="current-weather__condition" data-testid="current-condition" data-rz-text="state.current.condition" data-rz-class="state.current.conditionClass"></div>
+                    <div class="weather-content" data-testid="weather-content">
+                        <div class="weather-layout">
+                            <!-- Current Weather -->
+                            <section class="current-section">
+                                <h2 class="section-title">Current Weather</h2>
+                                <div class="weather-card" data-testid="current-weather">
+                                    <div class="current-weather">
+                                        <h3 class="current-weather__location" data-testid="current-location" data-rz-text="state.current.location"></h3>
+                                        <div class="current-weather__main">
+                                            <div class="current-weather__icon" data-testid="current-icon" data-rz-text="state.current.icon"></div>
+                                            <div class="current-weather__temp-group">
+                                                <div class="current-weather__temp" data-testid="current-temperature" data-rz-text="state.current.temperature"></div>
+                                                <div class="current-weather__condition" data-testid="current-condition" data-rz-text="state.current.condition" data-rz-class="state.current.conditionClass"></div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    
-                                    <div class="current-weather__details">
-                                        <div class="weather-detail">
-                                            <div class="weather-detail__label">Feels like</div>
-                                            <div class="weather-detail__value" data-testid="feels-like" data-rz-text="state.current.feelsLike"></div>
-                                        </div>
-                                        <div class="weather-detail">
-                                            <div class="weather-detail__label">Humidity</div>
-                                            <div class="weather-detail__value" data-testid="humidity" data-rz-text="state.current.humidity"></div>
-                                        </div>
-                                        <div class="weather-detail">
-                                            <div class="weather-detail__label">Wind Speed</div>
-                                            <div class="weather-detail__value" data-testid="wind-speed" data-rz-text="state.current.windSpeed"></div>
-                                        </div>
-                                        <div class="weather-detail">
-                                            <div class="weather-detail__label">Pressure</div>
-                                            <div class="weather-detail__value" data-testid="pressure" data-rz-text="state.current.pressure"></div>
-                                        </div>
-                                        <div class="weather-detail">
-                                            <div class="weather-detail__label">Cloud Cover</div>
-                                            <div class="weather-detail__value" data-testid="cloud-cover" data-rz-text="state.current.cloudCover"></div>
-                                        </div>
-                                        <div class="weather-detail">
-                                            <div class="weather-detail__label">Wind Direction</div>
-                                            <div class="weather-detail__value" data-testid="wind-direction" data-rz-text="state.current.windDirection"></div>
+                                        
+                                        <div class="current-weather__details">
+                                            <div class="weather-detail">
+                                                <div class="weather-detail__label">Feels like</div>
+                                                <div class="weather-detail__value" data-testid="feels-like" data-rz-text="state.current.feelsLike"></div>
+                                            </div>
+                                            <div class="weather-detail">
+                                                <div class="weather-detail__label">Humidity</div>
+                                                <div class="weather-detail__value" data-testid="humidity" data-rz-text="state.current.humidity"></div>
+                                            </div>
+                                            <div class="weather-detail">
+                                                <div class="weather-detail__label">Wind Speed</div>
+                                                <div class="weather-detail__value" data-testid="wind-speed" data-rz-text="state.current.windSpeed"></div>
+                                            </div>
+                                            <div class="weather-detail">
+                                                <div class="weather-detail__label">Pressure</div>
+                                                <div class="weather-detail__value" data-testid="pressure" data-rz-text="state.current.pressure"></div>
+                                            </div>
+                                            <div class="weather-detail">
+                                                <div class="weather-detail__label">Cloud Cover</div>
+                                                <div class="weather-detail__value" data-testid="cloud-cover" data-rz-text="state.current.cloudCover"></div>
+                                            </div>
+                                            <div class="weather-detail">
+                                                <div class="weather-detail__label">Wind Direction</div>
+                                                <div class="weather-detail__value" data-testid="wind-direction" data-rz-text="state.current.windDirection"></div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </section>
+                            </section>
 
-                        <!-- Forecast -->
-                        <section class="forecast-section">
-                            <h2 class="section-title">7-Day Forecast</h2>
-                            <div class="forecast">
-                                <div class="forecast__list" data-testid="forecast-list">
-                                    <!-- Forecast items will be populated by JavaScript -->
+                            <!-- Forecast -->
+                            <section class="forecast-section">
+                                <h2 class="section-title">7-Day Forecast</h2>
+                                <div class="forecast">
+                                    <div class="forecast__list" data-testid="forecast-list">
+                                        <template data-rz-render="state.forecast">
+                                            <div
+                                                class="forecast-item"
+                                                data-testid="forecast-item"
+                                                tabindex="0"
+                                                role="button"
+                                                data-rz-attr="aria-label: %.label"
+                                                data-rz-class="active: isActive"
+                                                data-rz-on="click keydown|key-[enter] keydown|key-[space].prevent: toggleDay"
+                                            >
+                                                <div class="forecast-item__day" data-rz-text="%.day"></div>
+                                                <div class="forecast-item__icon" data-rz-text="%.icon"></div>
+                                                <div class="forecast-item__info">
+                                                    <div class="forecast-item__condition" data-rz-text="%.condition"></div>
+                                                    <div class="forecast-item__temps" data-testid="forecast-temps">
+                                                        <span class="forecast-item__high" data-testid="forecast-high" data-rz-text="%.high"></span>
+                                                        <span class="forecast-item__low" data-testid="forecast-low" data-rz-text="%.low"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="forecast-item__details">
+                                                    <div class="forecast-detail-item">
+                                                        <div class="forecast-detail-item__label">Sunrise</div>
+                                                        <div class="forecast-detail-item__value" data-rz-text="%.sunrise"></div>
+                                                    </div>
+                                                    <div class="forecast-detail-item">
+                                                        <div class="forecast-detail-item__label">Sunset</div>
+                                                        <div class="forecast-detail-item__value" data-rz-text="%.sunset"></div>
+                                                    </div>
+                                                    <div class="forecast-detail-item">
+                                                        <div class="forecast-detail-item__label">Rain</div>
+                                                        <div class="forecast-detail-item__value" data-rz-text="%.rain"></div>
+                                                    </div>
+                                                    <div class="forecast-detail-item">
+                                                        <div class="forecast-detail-item__label">UV Index</div>
+                                                        <div class="forecast-detail-item__value" data-rz-text="%.uv"></div>
+                                                    </div>
+                                                    <div class="forecast-detail-item">
+                                                        <div class="forecast-detail-item__label">Precipitation</div>
+                                                        <div class="forecast-detail-item__value" data-rz-text="%.precip"></div>
+                                                    </div>
+                                                    <div class="forecast-detail-item">
+                                                        <div class="forecast-detail-item__label">Temperature</div>
+                                                        <div class="forecast-detail-item__value" data-rz-text="%.temp"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
                                 </div>
-                            </div>
-                        </section>
+                            </section>
+                        </div>
                     </div>
-                </div>
                 </template>
             </div>
         </div>

@@ -1,0 +1,3 @@
+.forecast-item:not(.active) .forecast-item__details {
+  display: none;
+}
