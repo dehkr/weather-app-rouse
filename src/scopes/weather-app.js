@@ -43,28 +43,31 @@ export const weatherApp = () => {
       }
       const { daily } = this.data;
       return daily.time.map((date, index) => {
-        const day = WeatherUtils.formatDate(date);
+        const dayName = WeatherUtils.formatDate(date);
+        const high = WeatherUtils.formatTemperature(daily.temperature_2m_max[index]);
+        const low = WeatherUtils.formatTemperature(daily.temperature_2m_min[index]);
         return {
-          day,
-          high: WeatherUtils.formatTemperature(daily.temperature_2m_max[index]),
-          low: WeatherUtils.formatTemperature(daily.temperature_2m_min[index]),
+          dayName,
+          high,
+          low,
           condition: WeatherUtils.getWeatherDescription(daily.weather_code[index]),
           icon: WeatherUtils.getWeatherIcon(daily.weather_code[index]),
-          label: `View detailed forecast for ${day}`,
           sunrise: WeatherUtils.formatTime(daily.sunrise[index]),
           sunset: WeatherUtils.formatTime(daily.sunset[index]),
           rain: `${daily.rain_sum[index]?.toFixed(1) || 0} mm`,
-          uv: daily.uv_index_max[index]?.toFixed(1) || 0,
-          temp: `${WeatherUtils.formatTemperature(daily.temperature_2m_min[index])} to ${WeatherUtils.formatTemperature(daily.temperature_2m_max[index])}`,
-          precip: WeatherUtils.formatPercentage(daily.precipitation_probability_max[index] || 0)
+          uvIndex: daily.uv_index_max[index]?.toFixed(1) || 0,
+          tempRange: `${low} to ${high}`,
+          precipitation: WeatherUtils.formatPercentage(daily.precipitation_probability_max[index] || 0),
+          label: `View detailed forecast for ${dayName}`
         };
       });
     }
   });
 
-  function isActive({ render }) {
-    return state.activeIndex === render.index;
-  }
+  const saved = reactive(
+    { location: '' },
+    { persist: 'local', persistKey: 'weather-app:rouse' }
+  );
 
   function toggleDay({ el, render }) {
     state.activeIndex = state.activeIndex === render.index ? null : render.index;
@@ -86,19 +89,75 @@ export const weatherApp = () => {
       showError('Please enter a city name');
       return;
     }
-    load(city);
+    getCityWeather(city);
   }
 
-  async function load(city) {
-    state.status = 'loading';
-    try {
-      state.data = await service.getWeatherByCity(city);
-      state.activeIndex = null;
-      state.status = 'ready';
-    } catch (error) {
-      showError(error.message);
+  async function getCityWeather(city) {
+    if (await loadWeather(() => service.getWeatherByCity(city))) {
+      saved.location = city;
     }
   }
 
-  return { state, search, isActive, toggleDay };
+  function getPosition() {
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation) {
+        reject(new Error('Geolocation not supported'));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(resolve, reject, {
+        timeout: 10000,
+        enableHighAccuracy: false,
+        maximumAge: 300000 // 5 minutes
+      });
+    });
+  }
+
+  async function getCurrentLocationWeather() {
+    state.status = 'loading';
+    try {
+      const { latitude, longitude } = (await getPosition()).coords;
+      const loaded = await loadWeather(async() => {
+        const data = await service.getWeatherData(latitude, longitude);
+        return { ...data, locationName: 'Current Location' };
+      });
+      if (loaded) {
+        state.query = 'Current Location';
+        return;
+      }
+    } catch {
+      // Geolocation denied, timed out or unsupported
+    }
+    state.query = 'London';
+    getCityWeather('London');
+  }
+
+  async function loadWeather(fetchWeather) {
+    state.status = 'loading';
+    try {
+      state.data = await fetchWeather();
+      state.activeIndex = null;
+      state.status = 'ready';
+      return true;
+    } catch (error) {
+      showError(error.message);
+      return false;
+    }
+  }
+
+  return {
+    state,
+    search,
+    toggleDay,
+    isActive: ({ render }) => state.activeIndex === render.index,
+    get current() { return state.current; },
+    get forecast() { return state.forecast; },
+    connect() {
+      if (saved.location) {
+        state.query = saved.location;
+        getCityWeather(state.query);
+      } else {
+        getCurrentLocationWeather();
+      }
+    }
+  };
 };
