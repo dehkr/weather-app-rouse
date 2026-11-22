@@ -20,9 +20,9 @@
         </div>
     </header>
 
-    <main class="main" data-rz-scope="weather-app">
+    <main class="main">
         <div class="container">
-            <section class="search-section">
+            <section class="search-section" data-rz-scope="weather-search">
                 <form class="search-form" data-testid="search-form" data-rz-on="submit|prevent: search">
                     <div class="search-form__group">
                         <label for="location-input" class="sr-only">Enter city name</label>
@@ -35,7 +35,7 @@
                             autocomplete="off"
                             data-rz-model="state.query"
                         >
-                        <button type="submit" class="search-button" data-testid="search-button" data-rz-attr="disabled: state.isLoading">
+                        <button type="submit" class="search-button" data-testid="search-button" data-rz-attr="disabled: @weather.isLoading">
                             <span class="search-button__text" data-rz-text="state.buttonLabel">Get Weather</span>
                             <span class="search-button__icon">🌦️</span>
                         </button>
@@ -43,9 +43,9 @@
                 </form>
             </section>
 
-            <div class="weather-container" data-testid="weather-container">
+            <div class="weather-container" data-testid="weather-container" data-rz-scope="weather-results">
                 <!-- Loading State -->
-                <template data-rz-render="state.isLoading">
+                <template data-rz-render="@weather.isLoading">
                     <div class="loading" data-testid="loading">
                         <div class="loading__spinner"></div>
                         <p>Loading weather data...</p>
@@ -53,15 +53,15 @@
                 </template>
 
                 <!-- Error State -->
-                <template data-rz-render="state.isError">
+                <template data-rz-render="@weather.isError">
                     <div class="error" data-testid="error">
                         <h2 class="error__title">Unable to load weather data</h2>
-                        <p class="error__message" data-rz-text="state.errorMessage"></p>
+                        <p class="error__message" data-rz-text="@weather.errorMessage"></p>
                     </div>
                 </template>
 
                 <!-- Weather Content -->
-                <template data-rz-render="state.isReady">
+                <template data-rz-render="@weather.isReady">
                     <div class="weather-content" data-testid="weather-content">
                         <div class="weather-layout">
                             <!-- Current Weather -->
