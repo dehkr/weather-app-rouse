@@ -22,16 +22,6 @@ export const weatherSearch = ({ app, term }) => {
     weather.status = 'error';
   }
 
-  function search() {
-    searched = true;
-    const city = state.query.trim();
-    if (!city) {
-      showError('Please enter a city name');
-      return;
-    }
-    getCityWeather(city);
-  }
-
   async function getCityWeather(city) {
     if (await loadWeather(() => service.getWeatherByCity(city))) {
       saved.location = city;
@@ -94,7 +84,15 @@ export const weatherSearch = ({ app, term }) => {
 
   return {
     state,
-    search,
+    search() {
+      searched = true;
+      const city = state.query.trim();
+      if (!city) {
+        showError('Please enter a city name');
+        return;
+      }
+      getCityWeather(city);
+    },
     connect() {
       if (saved.location) {
         state.query = saved.location;

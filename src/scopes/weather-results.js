@@ -59,19 +59,16 @@ export const weatherResults = ({ app }) => {
     view.activeIndex = null;
   }, { defer: true });
 
-  function toggleDay({ el, render }) {
-    view.activeIndex = view.activeIndex === render.index ? null : render.index;
-    if (view.activeIndex !== null) {
-      setTimeout(() => {
-        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }, 100);
-    }
-  }
-
   return {
-    toggleDay,
+    view,
     isActive: ({ render }) => view.activeIndex === render.index,
-    get current() { return view.current; },
-    get forecast() { return view.forecast; }
+    toggleDay: ({ el, render }) => {
+      view.activeIndex = view.activeIndex === render.index ? null : render.index;
+      if (view.activeIndex !== null) {
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+      }
+    }
   };
 };
