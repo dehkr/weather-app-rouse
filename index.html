@@ -119,43 +119,43 @@
                                                 data-testid="forecast-item"
                                                 tabindex="0"
                                                 role="button"
-                                                data-rz-attr="aria-label: %.label"
+                                                data-rz-attr="aria-label: ~item.label"
                                                 data-rz-class="active: isActive"
                                                 data-rz-on="click keydown|key-[enter] keydown|key-[space].prevent: toggleDay"
                                             >
-                                                <div class="forecast-item__day" data-rz-text="%.dayName"></div>
-                                                <div class="forecast-item__icon" data-rz-text="%.icon"></div>
+                                                <div class="forecast-item__day" data-rz-text="~item.dayName"></div>
+                                                <div class="forecast-item__icon" data-rz-text="~item.icon"></div>
                                                 <div class="forecast-item__info">
-                                                    <div class="forecast-item__condition" data-rz-text="%.condition"></div>
+                                                    <div class="forecast-item__condition" data-rz-text="~item.condition"></div>
                                                     <div class="forecast-item__temps" data-testid="forecast-temps">
-                                                        <span class="forecast-item__high" data-testid="forecast-high" data-rz-text="%.high"></span>
-                                                        <span class="forecast-item__low" data-testid="forecast-low" data-rz-text="%.low"></span>
+                                                        <span class="forecast-item__high" data-testid="forecast-high" data-rz-text="~item.high"></span>
+                                                        <span class="forecast-item__low" data-testid="forecast-low" data-rz-text="~item.low"></span>
                                                     </div>
                                                 </div>
                                                 <div class="forecast-item__details">
                                                     <div class="forecast-detail-item">
                                                         <div class="forecast-detail-item__label">Sunrise</div>
-                                                        <div class="forecast-detail-item__value" data-rz-text="%.sunrise"></div>
+                                                        <div class="forecast-detail-item__value" data-rz-text="~item.sunrise"></div>
                                                     </div>
                                                     <div class="forecast-detail-item">
                                                         <div class="forecast-detail-item__label">Sunset</div>
-                                                        <div class="forecast-detail-item__value" data-rz-text="%.sunset"></div>
+                                                        <div class="forecast-detail-item__value" data-rz-text="~item.sunset"></div>
                                                     </div>
                                                     <div class="forecast-detail-item">
                                                         <div class="forecast-detail-item__label">Rain</div>
-                                                        <div class="forecast-detail-item__value" data-rz-text="%.rain"></div>
+                                                        <div class="forecast-detail-item__value" data-rz-text="~item.rain"></div>
                                                     </div>
                                                     <div class="forecast-detail-item">
                                                         <div class="forecast-detail-item__label">UV Index</div>
-                                                        <div class="forecast-detail-item__value" data-rz-text="%.uvIndex"></div>
+                                                        <div class="forecast-detail-item__value" data-rz-text="~item.uvIndex"></div>
                                                     </div>
                                                     <div class="forecast-detail-item">
                                                         <div class="forecast-detail-item__label">Precipitation</div>
-                                                        <div class="forecast-detail-item__value" data-rz-text="%.precipitation"></div>
+                                                        <div class="forecast-detail-item__value" data-rz-text="~item.precipitation"></div>
                                                     </div>
                                                     <div class="forecast-detail-item">
                                                         <div class="forecast-detail-item__label">Temperature</div>
-                                                        <div class="forecast-detail-item__value" data-rz-text="%.tempRange"></div>
+                                                        <div class="forecast-detail-item__value" data-rz-text="~item.tempRange"></div>
                                                     </div>
                                                 </div>
                                             </div>
