@@ -1,9 +1,11 @@
 import { reactive } from 'rousejs';
-import { WeatherService } from '../services/weather-service.js';
+import { WeatherService, isCanceled } from '../services/weather-service.js';
 import { WeatherUtils } from '../utils/weather-utils.js';
 
-export const weatherApp = () => {
-  const service = new WeatherService();
+export const weatherApp = ({ app, term }) => {
+  const service = new WeatherService(app, term);
+  // Set once the user searches, so startup never overrides their search
+  let searched = false;
 
   const state = reactive({
     query: '',
@@ -84,6 +86,7 @@ export const weatherApp = () => {
   }
 
   function search() {
+    searched = true;
     const city = state.query.trim();
     if (!city) {
       showError('Please enter a city name');
@@ -116,6 +119,9 @@ export const weatherApp = () => {
     state.status = 'loading';
     try {
       const { latitude, longitude } = (await getPosition()).coords;
+      if (searched) {
+        return;
+      }
       const loaded = await loadWeather(async() => {
         const data = await service.getWeatherData(latitude, longitude);
         return { ...data, locationName: 'Current Location' };
@@ -126,6 +132,9 @@ export const weatherApp = () => {
       }
     } catch {
       // Geolocation denied, timed out or unsupported
+    }
+    if (searched) {
+      return;
     }
     state.query = 'London';
     getCityWeather('London');
@@ -139,7 +148,10 @@ export const weatherApp = () => {
       state.status = 'ready';
       return true;
     } catch (error) {
-      showError(error.message);
+      // A newer request canceled this one and now owns the status
+      if (!isCanceled(error)) {
+        showError(error.message);
+      }
       return false;
     }
   }

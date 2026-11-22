@@ -113,44 +113,4 @@ export class WeatherUtils {
     }
     return 'weather-condition-cloudy';
   }
-
-  static debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-      const later = () => {
-        clearTimeout(timeout);
-        func(...args);
-      };
-      clearTimeout(timeout);
-      timeout = setTimeout(later, wait);
-    };
-  }
-
-  static showElement(element) {
-    // Clear any pending hide timeout
-    if (element._hideTimeout) {
-      clearTimeout(element._hideTimeout);
-      element._hideTimeout = null;
-    }
-
-    element.hidden = false;
-    element.classList.add('fade-in');
-    element.classList.remove('fade-out');
-  }
-
-  static hideElement(element) {
-    // Clear any pending hide timeout
-    if (element._hideTimeout) {
-      clearTimeout(element._hideTimeout);
-    }
-
-    element.classList.add('fade-out');
-    element.classList.remove('fade-in');
-
-    element._hideTimeout = setTimeout(() => {
-      element.hidden = true;
-      element.classList.remove('fade-out');
-      element._hideTimeout = null;
-    }, 250);
-  }
 }
