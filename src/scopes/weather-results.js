@@ -5,7 +5,7 @@ export const weatherResults = ({ app }) => {
   const weather = app.stores.get('weather');
 
   const view = reactive({
-    activeIndex: null,
+    activeDayIndex: null,
 
     get current() {
       if (!weather.data) {
@@ -56,15 +56,15 @@ export const weatherResults = ({ app }) => {
 
   // Collapse the expanded day whenever new weather data arrives
   effect(() => weather.data, () => {
-    view.activeIndex = null;
+    view.activeDayIndex = null;
   }, { defer: true });
 
   return {
     view,
-    isActive: ({ render }) => view.activeIndex === render.index,
+    isActiveDay: ({ render }) => view.activeDayIndex === render.index,
     toggleDay: ({ el, render }) => {
-      view.activeIndex = view.activeIndex === render.index ? null : render.index;
-      if (view.activeIndex !== null) {
+      view.activeDayIndex = view.activeDayIndex === render.index ? null : render.index;
+      if (view.activeDayIndex !== null) {
         setTimeout(() => {
           el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }, 100);
