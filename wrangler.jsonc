@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "weather-app-rouse",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    // Vite build output, served as-is with no Worker script
+    "directory": "./dist"
+  }
+}
