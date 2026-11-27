@@ -9,12 +9,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "rousejs": "file:../../../rouse"
+    "rousejs": "^0.18.0"
   },
   "devDependencies": {
     "vite": "^5.4.0"
   },
-  "keywords": ["weather", "rouse", "frontend"],
+  "keywords": [
+    "weather",
+    "rouse",
+    "frontend"
+  ],
   "author": "",
   "license": "MIT"
 }
