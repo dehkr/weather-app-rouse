@@ -1,6 +1,8 @@
 const DAILY_FIELDS = 'temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset,rain_sum,uv_index_max,precipitation_probability_max';
 const CURRENT_FIELDS = 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,snowfall,showers,rain,precipitation,weather_code,cloud_cover,pressure_msl,surface_pressure,wind_direction_10m,wind_gusts_10m,wind_speed_10m';
 
+const GEOCODE_ERROR = 'Unable to find location. Please check the city name and try again.';
+
 export const isCanceled = (error) => error?.code === 'CANCELED';
 
 export class WeatherService {
@@ -35,35 +37,31 @@ export class WeatherService {
    * - Every request shares the `weather` abort key, so a newer search cancels the
    *   request still in flight.
    * - Scope teardown cancels the request through `signal`.
-   * - Throws the Rouse `{ code, message }` error on failure. A canceled request
-   *   throws with `code: 'CANCELED'`.
+   * - A canceled request throws the Rouse error unchanged (`code: 'CANCELED'`).
+   * - Any other failure is logged and thrown as `new Error(failMessage)`.
    */
-  async request(url, params) {
+  async request(url, params, failMessage) {
     const { data, error } = await this.app.fetch(url, {
       params,
       abortKey: 'weather',
       signal: this.signal
     });
     if (error) {
-      throw error;
+      if (isCanceled(error)) {
+        throw error;
+      }
+      console.error(failMessage, error);
+      throw new Error(failMessage);
     }
     return data;
   }
 
   async getMockData() {
-    try {
-      // Add delay in test environments to make loading state visible
-      if (this.isTestEnvironment()) {
-        await new Promise(resolve => setTimeout(resolve, 200));
-      }
-      return await this.request('./mocks/weather-data.json');
-    } catch (error) {
-      if (isCanceled(error)) {
-        throw error;
-      }
-      console.error('Error loading mock data:', error);
-      throw new Error('Failed to load mock data');
+    // Add delay in test environments to make loading state visible
+    if (this.isTestEnvironment()) {
+      await new Promise(resolve => setTimeout(resolve, 200));
     }
+    return this.request('./mocks/weather-data.json', undefined, 'Failed to load mock data');
   }
 
   getMockGeocodingData(cityName) {
@@ -103,7 +101,7 @@ export class WeatherService {
 
     // Handle invalid cities
     if (cityName.includes('Invalid') || cityName.includes('123') || !cityName.trim()) {
-      throw new Error('Unable to find location. Please check the city name and try again.');
+      throw new Error(GEOCODE_ERROR);
     }
 
     // Return mock data for known cities, or default to London for unknown cities
@@ -115,49 +113,33 @@ export class WeatherService {
       return this.getMockGeocodingData(cityName);
     }
 
-    try {
-      const data = await this.request(`${this.geocodingUrl}/search`, {
-        name: cityName,
-        count: 1,
-        language: 'en',
-        format: 'json'
-      });
+    const data = await this.request(`${this.geocodingUrl}/search`, {
+      name: cityName,
+      count: 1,
+      language: 'en',
+      format: 'json'
+    }, GEOCODE_ERROR);
 
-      if (!data.results?.length) {
-        throw new Error('Location not found');
-      }
-
-      const { latitude, longitude, name, country } = data.results[0];
-      return { latitude, longitude, name, country };
-    } catch (error) {
-      if (isCanceled(error)) {
-        throw error;
-      }
-      console.error('Geocoding error:', error);
-      throw new Error('Unable to find location. Please check the city name and try again.');
+    if (!data.results?.length) {
+      throw new Error(GEOCODE_ERROR);
     }
+
+    const { latitude, longitude, name, country } = data.results[0];
+    return { latitude, longitude, name, country };
   }
 
-  async getWeatherData(latitude, longitude) {
+  getWeatherData(latitude, longitude) {
     if (this.useMockData) {
       return this.getMockData();
     }
 
-    try {
-      return await this.request(`${this.baseUrl}/forecast`, {
-        latitude,
-        longitude,
-        daily: DAILY_FIELDS,
-        current: CURRENT_FIELDS,
-        timezone: 'GMT'
-      });
-    } catch (error) {
-      if (isCanceled(error)) {
-        throw error;
-      }
-      console.error('Weather API error:', error);
-      throw new Error('Unable to fetch weather data. Please try again later.');
-    }
+    return this.request(`${this.baseUrl}/forecast`, {
+      latitude,
+      longitude,
+      daily: DAILY_FIELDS,
+      current: CURRENT_FIELDS,
+      timezone: 'GMT'
+    }, 'Unable to fetch weather data. Please try again later.');
   }
 
   async getWeatherByCity(cityName) {
