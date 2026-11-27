@@ -4,26 +4,6 @@ A weather app built with [Rouse](https://rousejs.com). It searches a city, shows
 
 This is the Rouse port of the weather app from [lissy93/framework-benchmarks](https://github.com/lissy93/framework-benchmarks), which implements the same app in many frameworks. The styles, mock data and e2e tests come from that project.
 
-## Scripts
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the Vite dev server on `localhost:3000` |
-| `npm run build` | Build to `dist/` |
-| `npm run preview` | Serve the production build |
-| `npm run lint` | Lint with ESLint |
-| `npm test` | Run the Playwright e2e tests (starts the dev server) |
-
-Install the Playwright browser once before the first test run:
-
-```bash
-npx playwright install chromium
-```
-
-## Mock data
-
-Add `?mock=true` to the URL to load `public/mocks/weather-data.json` instead of calling Open-Meteo. The e2e tests always use mock data.
-
 ## How the Rouse port differs
 
 Every port in framework-benchmarks builds the same app with the same markup, styles and behavior. The ports differ in how they structure state, requests and rendering.
