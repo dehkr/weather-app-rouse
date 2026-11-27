@@ -2,8 +2,7 @@ import { rouse } from 'rousejs';
 import { weatherSearch } from './scopes/weather-search.js';
 import { weatherResults } from './scopes/weather-results.js';
 
-// A custom header forces a CORS preflight on every Open-Meteo request
-const app = rouse({ headers: { 'Rouse-Request': null } });
+const app = rouse();
 
 // States: 'idle' | 'loading' | 'error' | 'ready'
 app.store('weather', {
