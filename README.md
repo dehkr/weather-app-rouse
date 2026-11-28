@@ -6,7 +6,7 @@ A [Rouse](https://github.com/dehkr/rouse) port of the weather app from [lissy93/
 
 Rouse is designed for server-rendered or static HTML. The markup lives in `index.html` as plain HTML with `data-rz-*` bindings, leaving JavaScript for state and behavior. There are no components, virtual DOM, or template compilers. It works without a build step (Vite is used here for the dev server and bundling).
 
-- **Component frameworks** (**React**, **Preact**, **Solid**, **Vue**) split the UI into 7–8 components, passing state and callbacks down via props.
+- **Component frameworks** (React, Preact, Solid, Vue) split the UI into 7–8 components, passing state and callbacks down via props.
 - The **Alpine** port keeps all state inside a single `x-data` object.
 - **Rouse** sits in the middle: a shared global store manages request state, while two focused scopes own separate parts of the page.
 
@@ -33,18 +33,18 @@ weather-app-rouse/
 
 #### 2. Request cancellation with `app.fetch()`
 
-- Sharing an `abortKey` across search requests ensures a new search automatically cancels any in-flight request. This prevents stale, slow responses from overwriting newer results (an edge case unhandled in the React, Preact, Solid, Vue, and Alpine ports).
+- Sharing an `abortKey` across search requests ensures a new search automatically cancels any in-flight request. This prevents stale, slow responses from overwriting newer results (an edge case unhandled in the React, Preact, Solid, Vue, and Alpine apps).
 - Passing the scope's `term` signal cancels active requests on teardown.
 - `app.fetch()` returns `{ data, error }` rather than throwing, letting `WeatherService` normalize errors into user-facing messages cleanly.
 
 #### 3. `selection()` for expanding forecast days
 
 - `selection({ clearOn: () => weather.data })` tracks the expanded day externally without mutating forecast data, automatically collapsing when new results load.
-- Binding `active: days.isSelected` updates only the two items whose state changes (the opening and closing days), whereas the React and Vue ports re-render the parent list and diff props across all items.
+- Binding `active: days.isSelected` updates only the two items whose state changes (the opening and closing days), whereas the React and Vue apps re-render the parent list and diff props across all items.
 
 #### 4. Built-in state persistence
 
-- `reactive({ location: '' }, { persist: 'local', persistKey: 'weather-app:rouse' })` handles saving and restoring the last location declaratively, replacing manual `localStorage` boilerplate used in the other ports.
+- `reactive({ location: '' }, { persist: 'local', persistKey: 'weather-app:rouse' })` handles saving and restoring the last location declaratively, replacing manual `localStorage` boilerplate used in the other apps.
 
 #### 5. Declarative event modifiers
 
