@@ -93,6 +93,7 @@ export const weatherSearch = ({ app, term }) => {
       }
       getCityWeather(city);
     },
+    // Lifecycle hook: runs once the scope's bindings attach
     connect() {
       if (saved.location) {
         state.query = saved.location;
