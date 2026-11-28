@@ -2,6 +2,8 @@
 
 A [Rouse](https://github.com/dehkr/rouse) port of the weather app from [lissy93/framework-benchmarks](https://github.com/lissy93/framework-benchmarks), which built the same app in over a dozen different frontend frameworks. It searches cities, displays current conditions and a 7-day forecast from [Open-Meteo](https://open-meteo.com), and persists the last searched location.
 
+**Live demo:** [weather-app-rouse.dehkr25.workers.dev](https://weather-app-rouse.dehkr25.workers.dev/)
+
 ## Architecture
 
 Rouse is designed for server-rendered or static HTML. The markup lives in `index.html` as plain HTML with `data-rz-*` bindings, leaving JavaScript for state and behavior. There are no components, virtual DOM, or template compilers. It works without a build step (Vite is used here for the dev server and bundling).
