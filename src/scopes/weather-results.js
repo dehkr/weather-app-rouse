@@ -4,8 +4,8 @@ import { WeatherUtils } from '../utils/weather-utils.js';
 export const weatherResults = ({ app }) => {
   const weather = app.stores.get('weather');
 
-  // Getters are cached computeds: formatting runs once per `weather.data` change,
-  // not once per binding that reads it
+  // Getters on a `reactive()` object are cached computeds: formatting runs once
+  // per `weather.data` change, not once per binding that reads it
   const view = reactive({
     get current() {
       if (!weather.data) {

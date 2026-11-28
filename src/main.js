@@ -9,7 +9,7 @@ app.store('weather', {
   status: 'idle',
   errorMessage: '',
   data: null,
-  // Rouse caches getters as computeds, so each one recomputes only when `status` changes
+  // Store getters are cached as computeds, so each one recomputes only when `status` changes
   get isLoading() { return this.status === 'loading'; },
   get isError() { return this.status === 'error'; },
   get isReady() { return this.status === 'ready'; }
