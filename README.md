@@ -8,7 +8,9 @@ Rouse is built for server-rendered HTML. The markup lives in `index.html` as pla
 
 ### Structure
 
-The React, Preact, Solid and Vue ports split the same UI into seven or eight components and pass state down through props and callbacks. The Alpine port keeps all state in one `x-data` object. Rouse sits between the two: a shared store for request state, and two scopes that each own one part of the page.
+- The **React**, **Preact**, **Solid** and **Vue** ports split the same UI into seven or eight components and pass state down through props and callbacks.
+- The **Alpine** port keeps all state in one `x-data` object.
+- **Rouse** sits between the two: a shared store for request state, and two scopes that each own one part of the page.
 
 ```text
 weather-app-rouse/
